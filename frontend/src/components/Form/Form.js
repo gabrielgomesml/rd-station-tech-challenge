@@ -20,12 +20,7 @@ function Form({ onUpdateRecommendations }) {
   const handleSubmit = (e) => {
     e.preventDefault();
     const dataRecommendations = getRecommendations(formData);
-
-    if(dataRecommendations && formData.selectedRecommendationType === 'SingleProduct') {
-      onUpdateRecommendations([dataRecommendations[0]])
-    } else if(dataRecommendations && formData.selectedRecommendationType === 'MultipleProducts') {
-      onUpdateRecommendations(dataRecommendations)
-    }
+    onUpdateRecommendations(dataRecommendations)
     
   };
 

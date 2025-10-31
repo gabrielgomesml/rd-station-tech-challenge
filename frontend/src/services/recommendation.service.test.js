@@ -1,4 +1,4 @@
-import { getRecommendations } from './recommendation.service';
+import { getRecommendations, mapPreferencesAndFeatures } from './recommendation.service';
 import mockProducts from '../mocks/mockProducts';
 
 describe('recommendationService', () => {
@@ -9,8 +9,11 @@ describe('recommendationService', () => {
       selectedRecommendationType: 'SingleProduct',
     };
 
+    const productsMapped = mapPreferencesAndFeatures(mockProducts);
+
     const recommendations = getRecommendations(
       formData,
+      productsMapped,
       mockProducts
     );
 
@@ -32,8 +35,11 @@ describe('recommendationService', () => {
       selectedRecommendationType: 'MultipleProducts',
     };
 
+    const productsMapped = mapPreferencesAndFeatures(mockProducts);
+
     const recommendations = getRecommendations(
       formData,
+      productsMapped,
       mockProducts
     );
 
@@ -57,8 +63,11 @@ describe('recommendationService', () => {
       selectedRecommendationType: 'SingleProduct',
     };
 
+    const productsMapped = mapPreferencesAndFeatures(mockProducts);
+
     const recommendations = getRecommendations(
       formData,
+      productsMapped,
       mockProducts
     );
 
@@ -69,11 +78,15 @@ describe('recommendationService', () => {
   test('Retorna o último match em caso de empate para SingleProduct', () => {
     const formData = {
       selectedPreferences: ['Automação de marketing', 'Integração com chatbots'],
+      selectedFeatures: [],
       selectedRecommendationType: 'SingleProduct',
     };
 
+    const productsMapped = mapPreferencesAndFeatures(mockProducts);
+
     const recommendations = getRecommendations(
       formData,
+      productsMapped,
       mockProducts
     );
 

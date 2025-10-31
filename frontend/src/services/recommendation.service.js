@@ -27,7 +27,7 @@ const mapPreferencesAndFeatures = (products) => {
 }
 
 const getRecommendations = (
-  formData = { selectedPreferences: [], selectedFeatures: [] },
+  formData = { selectedPreferences: [], selectedFeatures: [], selectedRecommendationType: '' },
   productsMapped,
   products
 ) => {
@@ -54,7 +54,13 @@ const getRecommendations = (
   })
   .map(([product]) => products[product - 1])
 
-  return recommendations
+  if (formData.selectedRecommendationType === 'SingleProduct') {
+    return [recommendations[0]]
+  } else if (formData.selectedRecommendationType === 'MultipleProducts') {
+    return recommendations
+  } else {
+    return []
+  }
 };
 
 export { getRecommendations, mapPreferencesAndFeatures };
