@@ -52,7 +52,15 @@ const getRecommendations = (
     }
     return b[0] - a[0]
   })
-  .map(([product]) => products[product - 1])
+  .map(([product, matchRate]) => {
+    const fullProduct = products[product - 1];
+    return {
+      ...fullProduct,
+      matchRate: (matchRate / selectedAttributes.length * 100).toFixed(2),
+    }
+  })
+
+  console.log(recommendations)
 
   if (formData.selectedRecommendationType === 'SingleProduct') {
     return [recommendations[0]]

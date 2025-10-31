@@ -34,7 +34,7 @@ function Form({ onUpdateRecommendations }) {
 
   return (
     <form
-      className="max-w-md mx-auto p-4 bg-white rounded-lg shadow-md"
+      className="max-w-md mx-auto p-4 bg-white rounded-lg shadow-md grid gap-1"
       onSubmit={handleSubmit}
     >
       <Preferences
