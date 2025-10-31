@@ -32,12 +32,12 @@ function RecommendationList({ recommendations }) {
                   <div className="absolute w-full h-full bg-white rounded-md shadow-md p-[12px] cursor-pointer overflow-y-scroll" style={{backfaceVisibility: 'hidden', transform: 'rotateY(180deg)'}} onClick={() => handleFlip(index)}>
                     <h3 className="font-bold mb-5">{recommendation.name}</h3>
                     <h3 className="font-bold">Preferências</h3>
-                    {recommendation.preferences.map((preference) => (
-                      <p className="text-sm">- {preference}</p>
+                    {recommendation.preferences.map((preference, index) => (
+                      <p key={index} className="text-sm">- {preference}</p>
                     ))}
                     <h3 className="font-bold">Funcionalidades</h3>
-                    {recommendation.features.map((feature) => (
-                      <p className="text-sm">- {feature}</p>
+                    {recommendation.features.map((feature, index) => (
+                      <p key={index} className="text-sm">- {feature}</p>
                     ))}
                   </div>
                 </div>

@@ -97,6 +97,14 @@ Certifique-se de que todos os critérios de aceite são atendidos durante o dese
 
 Desenvolvido por Gabriel Melo
 
+## Observações do Autor
+
+Para esse desafio, na parte do algoritmo de recomendação, optei por uma forma em que fosse preciso mapear as funcionalidades e preferências dos produtos apenas no primeiro caso, e nos casos seguintes fosse necessário apenas ordenar com base nos inputs dos usuários. Então para isso, criei um algoritmo de pré-processamento mapPreferencesAndFeatures, que vai criar um objeto unindo as features e preferences como chaves e seus valores serão os produtos que as possuem. Dessa forma, evita usar uma função de força bruta. Já a função getRecomm vai ordenar os produtos baseado nos que mais dão match com os inputs, e devolver apenas um caso o tipo de recomendação seja SingleProduct, e mais de um caso seja MultipleProducts.
+
+Na parte dos testes busquei expandir o que já existia e adicionar novos relacionados as funções que criei ou editei.
+
+E em relação a interface, o foco foi adicionar um elemento simples mas que avisa ao usuário que é necessário escolher o tipo de recomendação, e melhorar como os produtos recomendados aparecem, mostrando-os em cards 'flipáveis'.
+
 ## Licença
 
 Este projeto está licenciado sob a [Licença MIT](LICENSE).

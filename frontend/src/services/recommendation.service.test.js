@@ -1,5 +1,6 @@
 import { getRecommendations, mapPreferencesAndFeatures } from './recommendation.service';
 import mockProducts from '../mocks/mockProducts';
+import mockProductsMapped from '../mocks/mockProductsMapped';
 
 describe('recommendationService', () => {
   test('Retorna recomendação correta para SingleProduct com base nas preferências selecionadas', () => {
@@ -112,7 +113,7 @@ describe('recommendationService', () => {
     expect(recommendations).toEqual([]);
   });
 
-  test('A função mapPreferencesAndFeatures adiciona produtos sem features ou preferences', () => {
+  test('A função mapPreferencesAndFeatures deve ignorar produtos sem features ou preferences', () => {
     const mockEmptyProduct = [
       { id: 100, name: 'Produto de Teste', category: 'Categoria de Teste', preferences: [], features: [] }
     ];
@@ -122,6 +123,14 @@ describe('recommendationService', () => {
     const productsMapped = mapPreferencesAndFeatures(products);
     
     expect(Object.values(productsMapped).some(ids => ids.includes(100))).toBe(false);
+  });
+
+  test('A função mapPreferecesAndFeatures deve mapear corretamente as preferences e features de diferentes produtos', () => {
+    expect(mapPreferencesAndFeatures(mockProducts)).toEqual(mockProductsMapped);
+  });
+
+  test('A função mapPreferencesAndFeatures deve retornar um objeto vazio para uma lista de produtos vazia', () => {
+    expect(mapPreferencesAndFeatures([])).toEqual({});
   });
 
   test('Retorna vazio quando as features e preferences não dão match com nenhum produto', () => {
