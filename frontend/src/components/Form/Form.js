@@ -1,6 +1,6 @@
 // Form.js
 
-import React, { useEffect } from 'react';
+import React, { useState } from 'react';
 import { Preferences, Features, RecommendationType } from './Fields';
 import { SubmitButton } from './SubmitButton';
 import useProducts from '../../hooks/useProducts';
@@ -14,11 +14,19 @@ function Form({ onUpdateRecommendations }) {
     selectedFeatures: [],
     selectedRecommendationType: '',
   });
+  const [isRecommendationTypeSelected, setIsRecommendationTypeSelected] = useState(true);
 
   const { getRecommendations } = useRecommendations(products);
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    if (!formData.selectedRecommendationType) {
+      setIsRecommendationTypeSelected(false);
+      return
+    }
+
+    setIsRecommendationTypeSelected(true);
     const dataRecommendations = getRecommendations(formData);
     onUpdateRecommendations(dataRecommendations)
     
@@ -42,8 +50,13 @@ function Form({ onUpdateRecommendations }) {
         }
       />
       <RecommendationType
-        onRecommendationTypeChange={(selected) =>
+        isValid={isRecommendationTypeSelected}
+        onRecommendationTypeChange={(selected) => {
           handleChange('selectedRecommendationType', selected)
+          if (!isRecommendationTypeSelected) {
+            setIsRecommendationTypeSelected(true)
+          }
+          }
         }
       />
       <SubmitButton text="Obter recomendação" />
