@@ -93,4 +93,52 @@ describe('recommendationService', () => {
     expect(recommendations).toHaveLength(1);
     expect(recommendations[0].name).toBe('RD Conversas');
   });
+
+  test('Retorna array vazio quando o tipo de recomendação não é reconhecido', () => {
+    const formData = {
+      selectedPreferences: ['Automação de marketing', 'Integração com chatbots'],
+      selectedFeatures: [],
+      selectedRecommendationType: 'InvalidType',
+    };
+
+    const productsMapped = mapPreferencesAndFeatures(mockProducts);
+
+    const recommendations = getRecommendations(
+      formData,
+      productsMapped,
+      mockProducts
+    );
+
+    expect(recommendations).toEqual([]);
+  });
+
+  test('A função mapPreferencesAndFeatures adiciona produtos sem features ou preferences', () => {
+    const mockEmptyProduct = [
+      { id: 100, name: 'Produto de Teste', category: 'Categoria de Teste', preferences: [], features: [] }
+    ];
+    
+    const products = [...mockProducts, ...mockEmptyProduct]; 
+
+    const productsMapped = mapPreferencesAndFeatures(products);
+    
+    expect(Object.values(productsMapped).some(ids => ids.includes(100))).toBe(false);
+  });
+
+  test('Retorna vazio quando as features e preferences não dão match com nenhum produto', () => {
+    const formData = {
+      selectedPreferences: ['Preferência Teste'],
+      selectedFeatures: ['Feature Teste'],
+      selectedRecommendationType: 'MultipleProducts',
+    };
+
+    const productsMapped = mapPreferencesAndFeatures(mockProducts);
+
+    const recommendations = getRecommendations(
+      formData,
+      productsMapped,
+      mockProducts
+    );
+
+    expect(recommendations).toEqual([]);
+  });
 });
