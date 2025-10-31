@@ -1,4 +1,4 @@
-import recommendationService from './recommendation.service';
+import { getRecommendations } from './recommendation.service';
 import mockProducts from '../mocks/mockProducts';
 
 describe('recommendationService', () => {
@@ -9,7 +9,7 @@ describe('recommendationService', () => {
       selectedRecommendationType: 'SingleProduct',
     };
 
-    const recommendations = recommendationService.getRecommendations(
+    const recommendations = getRecommendations(
       formData,
       mockProducts
     );
@@ -32,7 +32,7 @@ describe('recommendationService', () => {
       selectedRecommendationType: 'MultipleProducts',
     };
 
-    const recommendations = recommendationService.getRecommendations(
+    const recommendations = getRecommendations(
       formData,
       mockProducts
     );
@@ -57,7 +57,7 @@ describe('recommendationService', () => {
       selectedRecommendationType: 'SingleProduct',
     };
 
-    const recommendations = recommendationService.getRecommendations(
+    const recommendations = getRecommendations(
       formData,
       mockProducts
     );
@@ -72,7 +72,7 @@ describe('recommendationService', () => {
       selectedRecommendationType: 'SingleProduct',
     };
 
-    const recommendations = recommendationService.getRecommendations(
+    const recommendations = getRecommendations(
       formData,
       mockProducts
     );

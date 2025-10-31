@@ -1,16 +1,19 @@
 // useRecommendations.js
 
-import { useState } from 'react';
-import recommendationService from '../services/recommendation.service';
+import { useMemo } from 'react';
+import { getRecommendations as getRecomm, mapPreferencesAndFeatures } from '../services/recommendation.service';
 
 function useRecommendations(products) {
-  const [recommendations, setRecommendations] = useState([]);
 
+  const productsMapped = useMemo(() => {
+    return mapPreferencesAndFeatures(products)
+  }, [products])
+  
   const getRecommendations = (formData) => {
-    return recommendationService.getRecommendations(formData, products);
+    return getRecomm(formData, productsMapped, products);
   };
 
-  return { recommendations, getRecommendations, setRecommendations };
+  return { getRecommendations };
 }
 
 export default useRecommendations;
